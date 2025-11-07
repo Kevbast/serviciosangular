@@ -1,0 +1,26 @@
+<div style="text-align: center; color: darkred;">
+    <h1 class="">Personas api</h1>
+        <div class="table-responsive">
+            <table class="table table-primary">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Edad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (persona of personas; track persona) {
+                           <tr>
+                            <td>{{persona.IdPersona}}</td>
+                            <td>{{persona.Nombre}}</td>
+                            <td>{{persona.Email}}</td>
+                            <td>{{persona.IdPersona}}</td>
+                        </tr>
+                        }
+                </tbody>
+            </table>
+        </div>
+        
+</div>
