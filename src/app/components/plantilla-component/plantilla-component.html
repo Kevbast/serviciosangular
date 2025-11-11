@@ -1,19 +1,17 @@
-<div>
+<div style="width: 50%;margin: auto; text-align: center;">
     <h1>Plantilla trabajadores</h1>
     <form #plantillaForm="ngForm" >
-        <select name="selectfunction" #selectfunction id="">
+        <select name="selectfunction" #selectfunction class="form-control">
             @for (funcion of funciones; track $index) {
                     <option value="{{funcion}}">{{funcion}}</option>
                 }
         </select>
-        <button (click)="verPlantilla()">Ver plantilla</button>
+        <br>
+        <button (click)="verPlantilla()" class="btn btn-info">Ver plantilla</button>
     </form>
-    <div
-        class="table-responsive"
-    >
-        <table
-            class="table table-primary"
-        >
+    <br>
+    <div class="table-responsive" >
+        <table class="table table-primary">
             <thead>
                 <tr>
                     <th scope="col">Id</th>
@@ -26,15 +24,15 @@
                 </tr>
             </thead>
             <tbody>
-                @for (plantilla of plantillas; track $index) {
+                @for (empleado of plantillas; track empleado) {
                     <tr>
-                        <td>{{plantilla.idEmpleado}}</td>
-                        <td>{{plantilla.idHospital}}</td>
-                        <td>{{plantilla.idSala}}</td>
-                        <td>{{plantilla.apellido}}</td>
-                        <td>{{plantilla.funcion}}</td>
-                        <td>{{plantilla.turno}}</td>
-                        <td>{{plantilla.salario}}</td>
+                        <td>{{empleado.idEmpleado}}</td>
+                        <td>{{empleado.idHospital}}</td>
+                        <td>{{empleado.idSala}}</td>
+                        <td>{{empleado.apellido}}</td>
+                        <td>{{empleado.funcion}}</td>
+                        <td>{{empleado.turno}}</td>
+                        <td>{{empleado.salario}}</td>
                     </tr>
                 }
             </tbody>

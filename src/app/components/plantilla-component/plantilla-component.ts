@@ -9,9 +9,10 @@ import { ServicePlantilla } from '../../services/service.plantilla';
   styleUrl: './plantilla-component.css',
 })
 export class PlantillaComponent implements OnInit{
-  public plantillas!:Array<Plantilla>;
-  public funciones!:Array<String>;
+  public funciones!:Array<String>;//vemos como el tipado está restringido,si cambiamos a number ya nos daría error
   @ViewChild("selectfunction") selectfunction!:ElementRef
+  public plantillas!:Array<Plantilla>;
+
   constructor(private _service:ServicePlantilla){}
 
   ngOnInit(): void {
@@ -24,7 +25,12 @@ export class PlantillaComponent implements OnInit{
   verPlantilla():void{
     let funcion= this.selectfunction.nativeElement.value;
 
-    this._service.getPlantillaFunction(funcion).subscribe(response=>{
+    // this._service.getPlantillaFunction(funcion).subscribe(response=>{
+    //   this.plantillas=response;
+    // })
+
+    //VEMOS LA FUNCIÓN CON FETCH
+    this._service.getPlantillaFunctionFetch(funcion).then(response=>{
       this.plantillas=response;
     })
 
