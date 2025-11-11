@@ -1,0 +1,44 @@
+<div style="width: 50%;margin: auto; text-align: center;">
+    <h1>Plantilla trabajadores select MÚLTIPLE</h1>
+    <form #plantillaForm="ngForm" >
+        <!-- SELECT MÚLTIPLE -->
+        <select name="selectfunctiones" #selectfunctiones class="form-control" multiple>
+            @for (funcion of funciones; track $index) {
+                    <option value="{{funcion}}">{{funcion}}</option>
+                }
+        </select>
+        <br>
+        <button (click)="verPlantilla()" class="btn btn-info">Ver plantilla</button>
+    </form>
+    <br>
+    <div class="table-responsive" >
+        <table class="table table-primary">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Hospital</th>
+                    <th scope="col">Sala</th>
+                    <th scope="col">Apellido</th>
+                    <th scope="col">Funcion</th>
+                    <th scope="col">Turno</th>
+                    <th scope="col">Salario</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (empleado of plantillas; track empleado) {
+                    <tr>
+                        <td>{{empleado.idEmpleado}}</td>
+                        <td>{{empleado.idHospital}}</td>
+                        <td>{{empleado.idSala}}</td>
+                        <td>{{empleado.apellido}}</td>
+                        <td>{{empleado.funcion}}</td>
+                        <td>{{empleado.turno}}</td>
+                        <td>{{empleado.salario}}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    
+    
+</div>

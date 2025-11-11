@@ -29,4 +29,20 @@ export class ServicePlantilla{
         return plantilla;
     }
 
+    //PARA EL MÚLTIPLE NECESITAMOS UN MÉTODO QUE RECOJA LAS FUNCIONES
+    getPlantillaFunciones(funciones:Array<string>):Observable<Array<Plantilla>>{
+        let datos="";
+        for(var funcion of funciones){
+            datos+="funcion="+funcion+"&";
+        }
+        //ELIMINAMOS EL ÚLTINO CARACTER
+        datos=datos.substring(0,datos.length-1);
+
+        let apiurl=environment.urlApiPlantilla;
+        let request="api/plantilla/plantillafunciones?"+ datos;
+        
+        return this._http.get<Array<Plantilla>>(apiurl+request);
+    }
+
+
 }

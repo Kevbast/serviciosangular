@@ -13,6 +13,7 @@ import { MenuComponent } from './components/menu-component/menu-component';
 import { PlantillaComponent } from './components/plantilla-component/plantilla-component';
 import { ServicePlantilla } from './services/service.plantilla';
 import { FormsModule } from '@angular/forms';
+import { PlantillaMultipleComponent } from './components/plantilla-multiple.component/plantilla-multiple.component';
 @NgModule({
   declarations: [
     App,
@@ -20,6 +21,7 @@ import { FormsModule } from '@angular/forms';
     CocheComponent,
     MenuComponent,
     PlantillaComponent,
+    PlantillaMultipleComponent,
   ],
   imports: [
     FormsModule,//IMPORTAMOS PARA FORMULARIOS
