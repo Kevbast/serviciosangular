@@ -7,18 +7,28 @@ import { PersonasapiComponent } from './components/personasapi.component/persona
 //INYECTAMOS SERVICIOS
 import { ServicePersonas } from './services/service.personas';
 import { PersonasstandaloneComponent } from './components/personasstandalone.component/personasstandalone.component';
+import { CocheComponent } from './components/coche.component/coche.component';
+import { ServiceCoches } from './services/service.coches';
+import { MenuComponent } from './components/menu-component/menu-component';
+import { PlantillaComponent } from './components/plantilla-component/plantilla-component';
+import { ServicePlantilla } from './services/service.plantilla';
+import { FormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     App,
     PersonasapiComponent,
+    CocheComponent,
+    MenuComponent,
+    PlantillaComponent,
   ],
   imports: [
+    FormsModule,//IMPORTAMOS PARA FORMULARIOS
     BrowserModule,
     AppRoutingModule,
-    PersonasstandaloneComponent//SE IMPORTA EL STANDALONE AQUÍ
+    PersonasstandaloneComponent,//SE IMPORTA EL STANDALONE AQUÍ
   ],
   providers: [//añadimos nuestro nuevo provedor para los servicios provideHttpClient()
-    provideBrowserGlobalErrorListeners(),provideHttpClient(),ServicePersonas
+    provideBrowserGlobalErrorListeners(),provideHttpClient(),ServicePersonas,ServiceCoches,ServicePlantilla
   ],
   bootstrap: [App]
 })

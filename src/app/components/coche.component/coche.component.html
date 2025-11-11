@@ -1,0 +1,32 @@
+<div>
+    <h1>Coches</h1>
+
+    <div
+        class="table-responsive"
+    >
+        <table
+            class="table table-primary" border="1"
+        >
+            <thead>
+                <tr>
+                    <th scope="col">idcoche</th>
+                    <th scope="col">marca</th>
+                    <th scope="col">modelo</th>
+                    <th scope="col">conductor</th>
+                    <th scope="col">Imagen</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (coche of coches; track $index) {
+                    <tr>
+                        <td>{{coche.idcoche}}</td>
+                        <td>{{coche.marca}}</td>
+                        <td>{{coche.modelo}}</td>
+                        <td>{{coche.conductor}}</td>
+                        <td><img style="width: 150px; height: 100px;" src="{{coche.imagen}}"></td>
+                    </tr>
+                }
+        </table>
+    </div>
+    
+</div>

@@ -1,0 +1,45 @@
+<div>
+    <h1>Plantilla trabajadores</h1>
+    <form #plantillaForm="ngForm" >
+        <select name="selectfunction" #selectfunction id="">
+            @for (funcion of funciones; track $index) {
+                    <option value="{{funcion}}">{{funcion}}</option>
+                }
+        </select>
+        <button (click)="verPlantilla()">Ver plantilla</button>
+    </form>
+    <div
+        class="table-responsive"
+    >
+        <table
+            class="table table-primary"
+        >
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Hospital</th>
+                    <th scope="col">Sala</th>
+                    <th scope="col">Apellido</th>
+                    <th scope="col">Funcion</th>
+                    <th scope="col">Turno</th>
+                    <th scope="col">Salario</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (plantilla of plantillas; track $index) {
+                    <tr>
+                        <td>{{plantilla.idEmpleado}}</td>
+                        <td>{{plantilla.idHospital}}</td>
+                        <td>{{plantilla.idSala}}</td>
+                        <td>{{plantilla.apellido}}</td>
+                        <td>{{plantilla.funcion}}</td>
+                        <td>{{plantilla.turno}}</td>
+                        <td>{{plantilla.salario}}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    
+    
+</div>
